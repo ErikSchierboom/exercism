@@ -1,6 +1,7 @@
 function detect_anagrams(subject, candidates)
-    normalized(str) = sort(collect(lowercase(str)))
-    anagram(a, b) = normalized(a) == normalized(b) && lowercase(a) != lowercase(b)
+    normalized = sort ∘ collect ∘ lowercase
+    normalized_subject = normalized(subject)
+    isanagram(candidate) = normalized(candidate) == normalized_subject && lowercase(candidate) != lowercase(subject)
 
-    [candidate for candidate in candidates if anagram(subject, candidate)]
+    filter(isanagram, candidates)
 end
