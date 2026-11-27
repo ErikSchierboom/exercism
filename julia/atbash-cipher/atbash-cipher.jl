@@ -1,10 +1,10 @@
 const partition = Iterators.partition
 
-encode(input) = join(partition(decode(input), 5), " ")
+encode(input) = join(partition(decode(lowercase(input)), 5), " ")
 decode(input) = join(skipmissing(translate(c) for c in input))
 
 function translate(c::AbstractChar)
-    isletter(c) && return 'z' - lowercase(c) + 'a'
+    isletter(c) && return 'z' - c + 'a'
     isdigit(c) && return c
 
     missing
