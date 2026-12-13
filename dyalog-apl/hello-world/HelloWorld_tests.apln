@@ -1,0 +1,15 @@
+:Namespace HelloWorld_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/hello-world
+⍝     ]DTest HelloWorld_tests
+
+    test_say_hi←{'Hello, World!' Expect ##.HelloWorld.HelloWorld ⍬}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
