@@ -1,0 +1,18 @@
+:Namespace EliudsEggs_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/eliuds-eggs
+⍝     ]DTest EliudsEggs_tests
+
+    test_0_eggs←{0 Expect ##.EliudsEggs.EliudsEggs 0}
+    test_1_egg←{1 Expect ##.EliudsEggs.EliudsEggs 16}
+    test_4_eggs←{4 Expect ##.EliudsEggs.EliudsEggs 89}
+    test_13_eggs←{13 Expect ##.EliudsEggs.EliudsEggs 2000000000}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
