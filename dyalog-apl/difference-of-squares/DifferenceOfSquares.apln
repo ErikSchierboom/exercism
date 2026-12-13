@@ -1,0 +1,9 @@
+:Namespace DifferenceOfSquares
+
+    SquareOfSum←{(+⌿⍳⍵)*2}
+
+    SumOfSquares←{+⌿(⍳⍵)*2}
+
+    DifferenceOfSquares←(SquareOfSum-SumOfSquares)
+
+:EndNamespace
