@@ -1,0 +1,8 @@
+:Namespace Hamming
+
+    Hamming←{
+        ⍺≠⍥≢⍵:'strands must be of equal length'⎕SIGNAL 11
+        +/⍺≠⍵
+    }
+
+:EndNamespace

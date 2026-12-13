@@ -1,0 +1,31 @@
+:Namespace Hamming_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/hamming
+⍝     ]DTest Hamming_tests
+
+    test_empty_strands←{0 Expect '' ##.Hamming.Hamming ''}
+    test_single_letter_identical_strands←{0 Expect (,'A') ##.Hamming.Hamming ,'A'}
+    test_single_letter_different_strands←{1 Expect (,'G') ##.Hamming.Hamming ,'T'}
+    test_long_identical_strands←{0 Expect 'GGACTGAAATCTG' ##.Hamming.Hamming 'GGACTGAAATCTG'}
+    test_long_different_strands←{9 Expect 'GGACGGATTCTG' ##.Hamming.Hamming 'AGGACGGATTCT'}
+    test_disallow_first_strand_longer←{'strands must be of equal length' Expect 'AATG' ##.Hamming.Hamming ErrorMessage 'AAA'}
+    test_disallow_second_strand_longer←{'strands must be of equal length' Expect 'ATA' ##.Hamming.Hamming ErrorMessage 'AGTG'}
+    test_disallow_empty_first_strand←{'strands must be of equal length' Expect '' ##.Hamming.Hamming ErrorMessage ,'G'}
+    test_disallow_empty_second_strand←{'strands must be of equal length' Expect (,'G') ##.Hamming.Hamming ErrorMessage ''}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+    ErrorMessage←{
+    ⍝ Calls ⍺⍺ and returns the message of the error it signals, or 'no error' if it doesn't signal one
+        ⍺←⊢
+        0::⎕DMX.EM
+        _←⍺ ⍺⍺ ⍵
+        'no error'
+    }
+
+:EndNamespace
