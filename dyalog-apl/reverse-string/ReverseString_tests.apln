@@ -1,0 +1,21 @@
+:Namespace ReverseString_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/reverse-string
+⍝     ]DTest ReverseString_tests
+
+    test_an_empty_string←{'' Expect ##.ReverseString.ReverseString ''}
+    test_a_word←{'tobor' Expect ##.ReverseString.ReverseString 'robot'}
+    test_a_capitalized_word←{'nemaR' Expect ##.ReverseString.ReverseString 'Ramen'}
+    test_a_sentence_with_punctuation←{'!yrgnuh m''I' Expect ##.ReverseString.ReverseString 'I''m hungry!'}
+    test_a_palindrome←{'racecar' Expect ##.ReverseString.ReverseString 'racecar'}
+    test_an_even_sized_word←{'reward' Expect ##.ReverseString.ReverseString 'drawer'}
+    test_wide_characters←{'猫子' Expect ##.ReverseString.ReverseString '子猫'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
