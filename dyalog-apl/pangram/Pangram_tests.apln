@@ -1,0 +1,24 @@
+:Namespace Pangram_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/pangram
+⍝     ]DTest Pangram_tests
+
+    test_empty_sentence←{0 Expect ##.Pangram.Pangram ''}
+    test_perfect_lower_case←{1 Expect ##.Pangram.Pangram 'abcdefghijklmnopqrstuvwxyz'}
+    test_only_lower_case←{1 Expect ##.Pangram.Pangram 'the quick brown fox jumps over the lazy dog'}
+    test_missing_the_letter_x←{0 Expect ##.Pangram.Pangram 'a quick movement of the enemy will jeopardize five gunboats'}
+    test_missing_the_letter_h←{0 Expect ##.Pangram.Pangram 'five boxing wizards jump quickly at it'}
+    test_with_underscores←{1 Expect ##.Pangram.Pangram 'the_quick_brown_fox_jumps_over_the_lazy_dog'}
+    test_with_numbers←{1 Expect ##.Pangram.Pangram 'the 1 quick brown fox jumps over the 2 lazy dogs'}
+    test_missing_letters_replaced_by_numbers←{0 Expect ##.Pangram.Pangram '7h3 qu1ck brown fox jumps ov3r 7h3 lazy dog'}
+    test_mixed_case_and_punctuation←{1 Expect ##.Pangram.Pangram '"Five quacking Zephyrs jolt my wax bed."'}
+    test_a_m_and_a_m_are_26_different_characters_but_not_a_pangram←{0 Expect ##.Pangram.Pangram 'abcdefghijklm ABCDEFGHIJKLM'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
