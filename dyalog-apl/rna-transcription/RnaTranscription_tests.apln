@@ -1,0 +1,20 @@
+:Namespace RnaTranscription_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/rna-transcription
+⍝     ]DTest RnaTranscription_tests
+
+    test_empty_rna_sequence←{'' Expect ##.RnaTranscription.RnaTranscription ''}
+    test_rna_complement_of_cytosine_is_guanine←{(,'G') Expect ##.RnaTranscription.RnaTranscription (,'C')}
+    test_rna_complement_of_guanine_is_cytosine←{(,'C') Expect ##.RnaTranscription.RnaTranscription (,'G')}
+    test_rna_complement_of_thymine_is_adenine←{(,'A') Expect ##.RnaTranscription.RnaTranscription (,'T')}
+    test_rna_complement_of_adenine_is_uracil←{(,'U') Expect ##.RnaTranscription.RnaTranscription (,'A')}
+    test_rna_complement←{'UGCACCAGAAUU' Expect ##.RnaTranscription.RnaTranscription 'ACGTGGTCTTAA'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
