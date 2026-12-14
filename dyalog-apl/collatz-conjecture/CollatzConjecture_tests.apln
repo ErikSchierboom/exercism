@@ -1,0 +1,28 @@
+:Namespace CollatzConjecture_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/collatz-conjecture
+⍝     ]DTest CollatzConjecture_tests
+
+    test_zero_steps_for_one←{0 Expect ##.CollatzConjecture.CollatzConjecture 1}
+    test_divide_if_even←{4 Expect ##.CollatzConjecture.CollatzConjecture 16}
+    test_even_and_odd_steps←{9 Expect ##.CollatzConjecture.CollatzConjecture 12}
+    test_large_number_of_even_and_odd_steps←{152 Expect ##.CollatzConjecture.CollatzConjecture 1000000}
+    test_zero_is_an_error←{'Only positive integers are allowed' Expect ##.CollatzConjecture.CollatzConjecture ErrorMessage 0}
+    test_negative_value_is_an_error←{'Only positive integers are allowed' Expect ##.CollatzConjecture.CollatzConjecture ErrorMessage ¯15}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+    ErrorMessage←{
+    ⍝ Calls ⍺⍺ and returns the message of the error it signals, or 'no error' if it doesn't signal one
+        ⍺←⊢
+        0::⎕DMX.EM
+        _←⍺ ⍺⍺ ⍵
+        'no error'
+    }
+
+:EndNamespace
