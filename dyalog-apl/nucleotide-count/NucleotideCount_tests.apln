@@ -1,0 +1,27 @@
+:Namespace NucleotideCount_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/nucleotide-count
+⍝     ]DTest NucleotideCount_tests
+
+    test_empty_strand←{(0 0 0 0) Expect ##.NucleotideCount.NucleotideCount ''}
+    test_can_count_one_nucleotide_in_single_character_input←{(0 0 1 0) Expect ##.NucleotideCount.NucleotideCount (,'G')}
+    test_strand_with_repeated_nucleotide←{(0 0 7 0) Expect ##.NucleotideCount.NucleotideCount 'GGGGGGG'}
+    test_strand_with_multiple_nucleotides←{(20 12 17 21) Expect ##.NucleotideCount.NucleotideCount 'AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTCTGTGTGGATTAAAAAAAGAGTGTCTGATAGCAGC'}
+    test_strand_with_invalid_nucleotides←{'Invalid nucleotide in strand' Expect ##.NucleotideCount.NucleotideCount ErrorMessage 'AGXXACT'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+    ErrorMessage←{
+    ⍝ Calls ⍺⍺ and returns the message of the error it signals, or 'no error' if it doesn't signal one
+        ⍺←⊢
+        0::⎕DMX.EM
+        _←⍺ ⍺⍺ ⍵
+        'no error'
+    }
+
+:EndNamespace
