@@ -1,0 +1,5 @@
+:Namespace MicroBlog
+
+    MicroBlog←((5⌊≢)↑⊢)
+
+:EndNamespace

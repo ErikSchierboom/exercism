@@ -1,0 +1,26 @@
+:Namespace MicroBlog_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/micro-blog
+⍝     ]DTest MicroBlog_tests
+
+    test_english_language_short←{'Hi' Expect ##.MicroBlog.MicroBlog 'Hi'}
+    test_english_language_long←{'Hello' Expect ##.MicroBlog.MicroBlog 'Hello there'}
+    test_german_language_short_broth←{'brühe' Expect ##.MicroBlog.MicroBlog 'brühe'}
+    test_german_language_long_bear_carpet_beards←{'Bärte' Expect ##.MicroBlog.MicroBlog 'Bärteppich'}
+    test_bulgarian_language_short_good←{'Добър' Expect ##.MicroBlog.MicroBlog 'Добър'}
+    test_greek_language_short_health←{'υγειά' Expect ##.MicroBlog.MicroBlog 'υγειά'}
+    test_maths_short←{'a=πr²' Expect ##.MicroBlog.MicroBlog 'a=πr²'}
+    test_maths_long←{'∅⊊ℕ⊊ℤ' Expect ##.MicroBlog.MicroBlog '∅⊊ℕ⊊ℤ⊊ℚ⊊ℝ⊊ℂ'}
+    test_english_and_emoji_short←{'Fly 🛫' Expect ##.MicroBlog.MicroBlog 'Fly 🛫'}
+    test_emoji_short←{(,'💇') Expect ##.MicroBlog.MicroBlog (,'💇')}
+    test_emoji_long←{'❄🌡🤧🤒🏥' Expect ##.MicroBlog.MicroBlog '❄🌡🤧🤒🏥🕰😀'}
+    test_royal_flush←{'🃎🂸🃅🃋🃍' Expect ##.MicroBlog.MicroBlog '🃎🂸🃅🃋🃍🃁🃊'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
