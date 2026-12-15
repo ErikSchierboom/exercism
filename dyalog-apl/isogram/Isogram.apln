@@ -1,0 +1,5 @@
+:Namespace Isogram
+
+    Isogram←{×⌿1={≢⍵}⌸(1⎕C⍵)∩⎕A}
+
+:EndNamespace

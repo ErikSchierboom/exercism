@@ -1,0 +1,28 @@
+:Namespace Isogram_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/isogram
+⍝     ]DTest Isogram_tests
+
+    test_empty_string←{1 Expect ##.Isogram.Isogram ''}
+    test_isogram_with_only_lower_case_characters←{1 Expect ##.Isogram.Isogram 'isogram'}
+    test_word_with_one_duplicated_character←{0 Expect ##.Isogram.Isogram 'eleven'}
+    test_word_with_one_duplicated_character_from_the_end_of_the_alphabet←{0 Expect ##.Isogram.Isogram 'zzyzx'}
+    test_longest_reported_english_isogram←{1 Expect ##.Isogram.Isogram 'subdermatoglyphic'}
+    test_word_with_duplicated_character_in_mixed_case←{0 Expect ##.Isogram.Isogram 'Alphabet'}
+    test_word_with_duplicated_character_in_mixed_case_lowercase_first←{0 Expect ##.Isogram.Isogram 'alphAbet'}
+    test_hypothetical_isogrammic_word_with_hyphen←{1 Expect ##.Isogram.Isogram 'thumbscrew-japingly'}
+    test_hypothetical_word_with_duplicated_character_following_hyphen←{0 Expect ##.Isogram.Isogram 'thumbscrew-jappingly'}
+    test_isogram_with_duplicated_hyphen←{1 Expect ##.Isogram.Isogram 'six-year-old'}
+    test_made_up_name_that_is_an_isogram←{1 Expect ##.Isogram.Isogram 'Emily Jung Schwartzkopf'}
+    test_duplicated_character_in_the_middle←{0 Expect ##.Isogram.Isogram 'accentor'}
+    test_same_first_and_last_characters←{0 Expect ##.Isogram.Isogram 'angola'}
+    test_word_with_duplicated_character_and_with_two_hyphens←{0 Expect ##.Isogram.Isogram 'up-to-date'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
