@@ -1,0 +1,8 @@
+:Namespace Matrix
+
+    Matrix ← { 
+        split ← {(⍵≠⍺) ⊆ ⍵}
+        ↑(2⊃⎕VFI)¨(⎕UCS 10) split ⍵
+    }
+
+:EndNamespace

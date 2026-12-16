@@ -1,0 +1,34 @@
+:Namespace Matrix_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/matrix
+⍝     ]DTest Matrix_tests
+
+    test_extract_row_from_one_number_matrix←{(,1) Expect 1⌷##.Matrix.Matrix ,'1'}
+    test_can_extract_row←{3 4 Expect 2⌷##.Matrix.Matrix '1 2',(⎕UCS 10),'3 4'}
+    test_extract_row_where_numbers_have_different_widths←{10 20 Expect 2⌷##.Matrix.Matrix '1 2',(⎕UCS 10),'10 20'}
+    test_can_extract_row_from_non_square_matrix_with_no_corresponding_column←{
+        matrix←'1 2 3',(⎕UCS 10),'4 5 6',(⎕UCS 10),'7 8 9',(⎕UCS 10),'8 7 6'
+        8 7 6 Expect 4⌷##.Matrix.Matrix matrix
+    }
+    test_extract_column_from_one_number_matrix←{(,1) Expect (##.Matrix.Matrix ,'1')[;1]}
+    test_can_extract_column←{
+        matrix←'1 2 3',(⎕UCS 10),'4 5 6',(⎕UCS 10),'7 8 9'
+        3 6 9 Expect (##.Matrix.Matrix matrix)[;3]
+    }
+    test_can_extract_column_from_non_square_matrix_with_no_corresponding_row←{
+        matrix←'1 2 3 4',(⎕UCS 10),'5 6 7 8',(⎕UCS 10),'9 8 7 6'
+        4 8 6 Expect (##.Matrix.Matrix matrix)[;4]
+    }
+    test_extract_column_where_numbers_have_different_widths←{
+        matrix←'89 1903 3',(⎕UCS 10),'18 3 1',(⎕UCS 10),'9 4 800'
+        1903 3 4 Expect (##.Matrix.Matrix matrix)[;2]
+    }
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
