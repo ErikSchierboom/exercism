@@ -1,0 +1,17 @@
+:Namespace TwoFer_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/two-fer
+⍝     ]DTest TwoFer_tests
+
+    test_no_name_given←{'One for you, one for me.' Expect ##.TwoFer.TwoFer ''}
+    test_a_name_given←{'One for Alice, one for me.' Expect ##.TwoFer.TwoFer 'Alice'}
+    test_another_name_given←{'One for Bob, one for me.' Expect ##.TwoFer.TwoFer 'Bob'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

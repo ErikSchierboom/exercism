@@ -1,0 +1,8 @@
+:Namespace TwoFer
+
+    TwoFer←{
+        name ← {0=≢⍵: 'you' ⋄ ⍵} ⍵
+        'One for ', name, ', one for me.'
+    }
+
+:EndNamespace
