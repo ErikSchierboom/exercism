@@ -1,0 +1,36 @@
+:Namespace Series_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/series
+⍝     ]DTest Series_tests
+
+    test_slices_of_one_from_one←{(,⊂(,'1')) Expect 1 ##.Series.Series (,'1')}
+    test_slices_of_one_from_two←{((,'1') (,'2')) Expect 1 ##.Series.Series '12'}
+    test_slices_of_two←{(,⊂'35') Expect 2 ##.Series.Series '35'}
+    test_slices_of_two_overlap←{('91' '14' '42') Expect 2 ##.Series.Series '9142'}
+    test_slices_can_include_duplicates←{('777' '777' '777' '777') Expect 3 ##.Series.Series '777777'}
+    test_slices_of_a_long_series←{('91849' '18493' '84939' '49390' '93904' '39042' '90424' '04243') Expect 5 ##.Series.Series '918493904243'}
+    test_slice_length_is_too_large←{6 (##.Series.Series ExpectError 11) '12345'}
+    test_slice_length_is_way_too_large←{42 (##.Series.Series ExpectError 11) '12345'}
+    test_slice_length_cannot_be_zero←{0 (##.Series.Series ExpectError 11) '12345'}
+    test_slice_length_cannot_be_negative←{¯1 (##.Series.Series ExpectError 11) '123'}
+    test_empty_series_is_invalid←{1 (##.Series.Series ExpectError 11) ''}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+    ExpectError←{
+    ⍝ Returns '' if ⍺⍺ signals the error with the number ⍵⍵, and a failure message if it doesn't
+        ⍺←⊢
+        n←⍵⍵
+        Lines←{'    '∘,¨↓⍕⍵}
+        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(⊂'Actual:'),⍵}
+        0::n{⍺=⎕DMX.EN:'' ⋄ Fail Lines'error ',(⍕⎕DMX.EN),': ',⎕DMX.EM}⍬
+        result←⍺ ⍺⍺ ⍵
+        Fail(Lines'no error, and the result:'),Lines result
+    }
+
+:EndNamespace

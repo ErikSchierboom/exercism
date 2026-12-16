@@ -1,0 +1,11 @@
+:Namespace Series
+
+    Series ← {
+        0=≢⍵: 'series cannot be empty'⎕SIGNAL 11
+        0=⍺: 'slice length cannot be zero'⎕SIGNAL 11
+        ⍺<0: 'slice length cannot be negative'⎕SIGNAL 11
+        ⍺>≢⍵: 'slice length cannot be greater than series length'⎕SIGNAL 11
+        ,¨⍺,/⍵
+    }
+
+:EndNamespace
