@@ -1,0 +1,39 @@
+:Namespace LineUp_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/line-up
+⍝     ]DTest LineUp_tests
+
+    test_format_smallest_non_exceptional_ordinal_numeral_4←{'Gianna, you are the 4th customer we serve today. Thank you!' Expect 'Gianna' ##.LineUp.LineUp 4}
+    test_format_greatest_single_digit_non_exceptional_ordinal_numeral_9←{'Maarten, you are the 9th customer we serve today. Thank you!' Expect 'Maarten' ##.LineUp.LineUp 9}
+    test_format_non_exceptional_ordinal_numeral_5←{'Petronila, you are the 5th customer we serve today. Thank you!' Expect 'Petronila' ##.LineUp.LineUp 5}
+    test_format_non_exceptional_ordinal_numeral_6←{'Attakullakulla, you are the 6th customer we serve today. Thank you!' Expect 'Attakullakulla' ##.LineUp.LineUp 6}
+    test_format_non_exceptional_ordinal_numeral_7←{'Kate, you are the 7th customer we serve today. Thank you!' Expect 'Kate' ##.LineUp.LineUp 7}
+    test_format_non_exceptional_ordinal_numeral_8←{'Maximiliano, you are the 8th customer we serve today. Thank you!' Expect 'Maximiliano' ##.LineUp.LineUp 8}
+    test_format_exceptional_ordinal_numeral_1←{'Mary, you are the 1st customer we serve today. Thank you!' Expect 'Mary' ##.LineUp.LineUp 1}
+    test_format_exceptional_ordinal_numeral_2←{'Haruto, you are the 2nd customer we serve today. Thank you!' Expect 'Haruto' ##.LineUp.LineUp 2}
+    test_format_exceptional_ordinal_numeral_3←{'Henriette, you are the 3rd customer we serve today. Thank you!' Expect 'Henriette' ##.LineUp.LineUp 3}
+    test_format_smallest_two_digit_non_exceptional_ordinal_numeral_10←{'Alvarez, you are the 10th customer we serve today. Thank you!' Expect 'Alvarez' ##.LineUp.LineUp 10}
+    test_format_non_exceptional_ordinal_numeral_11←{'Jacqueline, you are the 11th customer we serve today. Thank you!' Expect 'Jacqueline' ##.LineUp.LineUp 11}
+    test_format_non_exceptional_ordinal_numeral_12←{'Juan, you are the 12th customer we serve today. Thank you!' Expect 'Juan' ##.LineUp.LineUp 12}
+    test_format_non_exceptional_ordinal_numeral_13←{'Patricia, you are the 13th customer we serve today. Thank you!' Expect 'Patricia' ##.LineUp.LineUp 13}
+    test_format_exceptional_ordinal_numeral_21←{'Washi, you are the 21st customer we serve today. Thank you!' Expect 'Washi' ##.LineUp.LineUp 21}
+    test_format_exceptional_ordinal_numeral_22_ending_in_nd_even_though_it_is_a_multiple_of_11←{'Ingrid, you are the 22nd customer we serve today. Thank you!' Expect 'Ingrid' ##.LineUp.LineUp 22}
+    test_format_exceptional_ordinal_numeral_33_ending_in_rd_even_though_it_is_a_multiple_of_11←{'Mario, you are the 33rd customer we serve today. Thank you!' Expect 'Mario' ##.LineUp.LineUp 33}
+    test_format_exceptional_ordinal_numeral_52_ending_in_nd_even_though_it_is_a_multiple_of_13←{'Quentin, you are the 52nd customer we serve today. Thank you!' Expect 'Quentin' ##.LineUp.LineUp 52}
+    test_format_exceptional_ordinal_numeral_62←{'Nayra, you are the 62nd customer we serve today. Thank you!' Expect 'Nayra' ##.LineUp.LineUp 62}
+    test_format_exceptional_ordinal_numeral_72_ending_in_nd_even_though_it_is_a_multiple_of_12←{'Ugo, you are the 72nd customer we serve today. Thank you!' Expect 'Ugo' ##.LineUp.LineUp 72}
+    test_format_exceptional_ordinal_numeral_91_ending_in_st_even_though_it_is_a_multiple_of_13←{'Boris, you are the 91st customer we serve today. Thank you!' Expect 'Boris' ##.LineUp.LineUp 91}
+    test_format_non_exceptional_ordinal_numeral_100←{'John, you are the 100th customer we serve today. Thank you!' Expect 'John' ##.LineUp.LineUp 100}
+    test_format_exceptional_ordinal_numeral_101←{'Zeinab, you are the 101st customer we serve today. Thank you!' Expect 'Zeinab' ##.LineUp.LineUp 101}
+    test_format_non_exceptional_ordinal_numeral_112←{'Knud, you are the 112th customer we serve today. Thank you!' Expect 'Knud' ##.LineUp.LineUp 112}
+    test_format_exceptional_ordinal_numeral_123←{'Yma, you are the 123rd customer we serve today. Thank you!' Expect 'Yma' ##.LineUp.LineUp 123}
+    test_format_large_number_972_ending_in_nd_even_though_it_is_a_multiple_of_12←{'Elias, you are the 972nd customer we serve today. Thank you!' Expect 'Elias' ##.LineUp.LineUp 972}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

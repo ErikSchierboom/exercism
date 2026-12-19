@@ -1,0 +1,8 @@
+:Namespace LineUp
+
+    LineUp ← {
+        ordinal ← (((1 2 3=10|⍵)≠(11 12 13=100|⍵))⍳1) ⊃ 'st' 'nd' 'rd' 'th'
+        ⍺, ', you are the ', (⍕⍵), ordinal, ' customer we serve today. Thank you!'
+    }
+
+:EndNamespace
