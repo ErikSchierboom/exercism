@@ -1,0 +1,8 @@
+:Namespace ArmstrongNumbers
+
+    ArmstrongNumbers←{
+        digits ← (10∘⊥⍣¯1) ⍵
+        ⍵=+⌿digits*≢digits
+    }
+
+:EndNamespace
