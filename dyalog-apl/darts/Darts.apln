@@ -1,0 +1,11 @@
+:Namespace Darts
+
+    Darts ← {
+        distance ← ⍺(+⍥(×⍨))⍵
+        distance≤1: 10
+        distance≤25: 5
+        distance≤100: 1
+        0
+    }
+
+:EndNamespace

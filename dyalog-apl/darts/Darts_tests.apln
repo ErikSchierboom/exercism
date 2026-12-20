@@ -1,0 +1,27 @@
+:Namespace Darts_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/darts
+⍝     ]DTest Darts_tests
+
+    test_missed_target←{0 Expect ¯9 ##.Darts.Darts 9}
+    test_on_the_outer_circle←{1 Expect 0 ##.Darts.Darts 10}
+    test_on_the_middle_circle←{5 Expect ¯5 ##.Darts.Darts 0}
+    test_on_the_inner_circle←{10 Expect 0 ##.Darts.Darts ¯1}
+    test_exactly_on_center←{10 Expect 0 ##.Darts.Darts 0}
+    test_near_the_center←{10 Expect ¯0.1 ##.Darts.Darts ¯0.1}
+    test_just_within_the_inner_circle←{10 Expect 0.7 ##.Darts.Darts 0.7}
+    test_just_outside_the_inner_circle←{5 Expect 0.8 ##.Darts.Darts ¯0.8}
+    test_just_within_the_middle_circle←{5 Expect ¯3.5 ##.Darts.Darts 3.5}
+    test_just_outside_the_middle_circle←{1 Expect ¯3.6 ##.Darts.Darts ¯3.6}
+    test_just_within_the_outer_circle←{1 Expect ¯7 ##.Darts.Darts 7}
+    test_just_outside_the_outer_circle←{0 Expect 7.1 ##.Darts.Darts ¯7.1}
+    test_asymmetric_position_between_the_inner_and_middle_circles←{5 Expect 0.5 ##.Darts.Darts ¯4}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
