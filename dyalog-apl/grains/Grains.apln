@@ -1,0 +1,11 @@
+:Namespace Grains
+    'big'⎕CY'dfns'
+
+    Square ← {
+        (<∘1.∨>∘64)⍵: 'square must be between 1 and 64'⎕SIGNAL 11
+        2*(⍵-1)
+    }
+
+    Total← {¯1+big ({2×big ⍵} ⍣ 63) 2}
+
+:EndNamespace

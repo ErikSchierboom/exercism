@@ -1,0 +1,38 @@
+:Namespace Grains_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/grains
+⍝     ]DTest Grains_tests
+
+    test_grains_on_square_1←{1 Expect ##.Grains.Square 1}
+    test_grains_on_square_2←{2 Expect ##.Grains.Square 2}
+    test_grains_on_square_3←{4 Expect ##.Grains.Square 3}
+    test_grains_on_square_4←{8 Expect ##.Grains.Square 4}
+    test_grains_on_square_16←{32768 Expect ##.Grains.Square 16}
+    test_grains_on_square_32←{2147483648 Expect ##.Grains.Square 32}
+    test_grains_on_square_64←{9223372036854775808 Expect ##.Grains.Square 64}
+    test_square_0_is_invalid←{(##.Grains.Square ExpectErrorOrResult 11 0) 0}
+    test_negative_square_is_invalid←{(##.Grains.Square ExpectErrorOrResult 11 0) ¯1}
+    test_square_greater_than_64_is_invalid←{(##.Grains.Square ExpectErrorOrResult 11 0) 65}
+    test_returns_the_total_number_of_grains_on_the_board←{'18446744073709551615' Expect ##.Grains.Total ⍬}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+    ExpectErrorOrResult←{
+    ⍝ Returns '' if ⍺⍺ signals the error with the number ⊃⍵⍵ or returns the result 2⊃⍵⍵, and a failure message if it does neither
+        ⍺←⊢
+        (n sentinel)←⍵⍵
+        Lines←{'    '∘,¨↓⍕⍵}
+        Or←{0=≢⍵:Lines'or an empty result' ⋄ (Lines'or the result:'),Lines ⍵}
+        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(Or sentinel),(⊂'Actual:'),⍵}
+        0::n{⍺=⎕DMX.EN:'' ⋄ Fail Lines'error ',(⍕⎕DMX.EN),': ',⎕DMX.EM}⍬
+        result←⍺ ⍺⍺ ⍵
+        sentinel≡result:''
+        Fail(Lines'no error, and the result:'),Lines result
+    }
+
+:EndNamespace
