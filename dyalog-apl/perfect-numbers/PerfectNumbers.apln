@@ -1,0 +1,12 @@
+:Namespace PerfectNumbers
+    'pco' ⎕CY 'dfns'
+
+    PerfectNumbers ← {
+        ⍵<1: 'Classification is only possible for positive integers.'⎕SIGNAL 11
+        aliquotSum ← (×/{((⍺*(1+≢⍵))-1)÷(⍺-1)}⌸ 3 pco ⍵)-⍵
+        aliquotSum=⍵: 'perfect'
+        aliquotSum>⍵: 'abundant'
+        'deficient'
+    }
+
+:EndNamespace

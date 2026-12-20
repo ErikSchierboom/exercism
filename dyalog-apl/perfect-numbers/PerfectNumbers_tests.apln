@@ -1,0 +1,39 @@
+:Namespace PerfectNumbers_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/perfect-numbers
+⍝     ]DTest PerfectNumbers_tests
+
+    test_smallest_perfect_number_is_classified_correctly←{'perfect' Expect ##.PerfectNumbers.PerfectNumbers 6}
+    test_medium_perfect_number_is_classified_correctly←{'perfect' Expect ##.PerfectNumbers.PerfectNumbers 28}
+    test_large_perfect_number_is_classified_correctly←{'perfect' Expect ##.PerfectNumbers.PerfectNumbers 33550336}
+    test_smallest_abundant_number_is_classified_correctly←{'abundant' Expect ##.PerfectNumbers.PerfectNumbers 12}
+    test_medium_abundant_number_is_classified_correctly←{'abundant' Expect ##.PerfectNumbers.PerfectNumbers 30}
+    test_large_abundant_number_is_classified_correctly←{'abundant' Expect ##.PerfectNumbers.PerfectNumbers 33550335}
+    test_perfect_square_abundant_number_is_classified_correctly←{'abundant' Expect ##.PerfectNumbers.PerfectNumbers 196}
+    test_smallest_prime_deficient_number_is_classified_correctly←{'deficient' Expect ##.PerfectNumbers.PerfectNumbers 2}
+    test_smallest_non_prime_deficient_number_is_classified_correctly←{'deficient' Expect ##.PerfectNumbers.PerfectNumbers 4}
+    test_medium_deficient_number_is_classified_correctly←{'deficient' Expect ##.PerfectNumbers.PerfectNumbers 32}
+    test_large_deficient_number_is_classified_correctly←{'deficient' Expect ##.PerfectNumbers.PerfectNumbers 33550337}
+    test_edge_case_no_factors_other_than_itself_is_classified_correctly←{'deficient' Expect ##.PerfectNumbers.PerfectNumbers 1}
+    test_zero_is_rejected_as_it_is_not_a_positive_integer←{(##.PerfectNumbers.PerfectNumbers ExpectError 11) 0}
+    test_negative_integer_is_rejected_as_it_is_not_a_positive_integer←{(##.PerfectNumbers.PerfectNumbers ExpectError 11) ¯1}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+    ExpectError←{
+    ⍝ Returns '' if ⍺⍺ signals the error with the number ⍵⍵, and a failure message if it doesn't
+        ⍺←⊢
+        n←⍵⍵
+        Lines←{'    '∘,¨↓⍕⍵}
+        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(⊂'Actual:'),⍵}
+        0::n{⍺=⎕DMX.EN:'' ⋄ Fail Lines'error ',(⍕⎕DMX.EN),': ',⎕DMX.EM}⍬
+        result←⍺ ⍺⍺ ⍵
+        Fail(Lines'no error, and the result:'),Lines result
+    }
+
+:EndNamespace
