@@ -1,0 +1,5 @@
+:Namespace Gigasecond
+
+    Gigasecond←(⊃¯1↓¨20 ¯1 ⎕DT 1e9 + 20 ⎕DT ⊂)
+
+:EndNamespace

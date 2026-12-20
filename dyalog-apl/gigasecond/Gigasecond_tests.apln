@@ -1,0 +1,19 @@
+:Namespace Gigasecond_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/gigasecond
+⍝     ]DTest Gigasecond_tests
+
+    test_date_only_specification_of_time←{(2043 1 1 1 46 40) Expect ##.Gigasecond.Gigasecond 2011 4 25}
+    test_second_test_for_date_only_specification_of_time←{(2009 2 19 1 46 40) Expect ##.Gigasecond.Gigasecond 1977 6 13}
+    test_third_test_for_date_only_specification_of_time←{(1991 3 27 1 46 40) Expect ##.Gigasecond.Gigasecond 1959 7 19}
+    test_full_time_specified←{(2046 10 2 23 46 40) Expect ##.Gigasecond.Gigasecond 2015 1 24 22 0 0}
+    test_full_time_with_day_roll_over←{(2046 10 3 1 46 39) Expect ##.Gigasecond.Gigasecond 2015 1 24 23 59 59}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
