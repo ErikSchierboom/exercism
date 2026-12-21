@@ -1,0 +1,20 @@
+:Namespace SquareRoot_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/square-root
+⍝     ]DTest SquareRoot_tests
+
+    test_root_of_1←{1 Expect ##.SquareRoot.SquareRoot 1}
+    test_root_of_4←{2 Expect ##.SquareRoot.SquareRoot 4}
+    test_root_of_25←{5 Expect ##.SquareRoot.SquareRoot 25}
+    test_root_of_81←{9 Expect ##.SquareRoot.SquareRoot 81}
+    test_root_of_196←{14 Expect ##.SquareRoot.SquareRoot 196}
+    test_root_of_65025←{255 Expect ##.SquareRoot.SquareRoot 65025}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
