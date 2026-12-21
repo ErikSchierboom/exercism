@@ -1,0 +1,5 @@
+:Namespace Acronym
+
+    Acronym←{1⎕C⊃¨(~⍵∊' ,_-')⊆⍵}
+
+:EndNamespace

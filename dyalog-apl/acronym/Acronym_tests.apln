@@ -1,0 +1,23 @@
+:Namespace Acronym_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/acronym
+⍝     ]DTest Acronym_tests
+
+    test_basic←{'PNG' Expect ##.Acronym.Acronym 'Portable Network Graphics'}
+    test_lowercase_words←{'ROR' Expect ##.Acronym.Acronym 'Ruby on Rails'}
+    test_punctuation←{'FIFO' Expect ##.Acronym.Acronym 'First In, First Out'}
+    test_all_caps_word←{'GIMP' Expect ##.Acronym.Acronym 'GNU Image Manipulation Program'}
+    test_punctuation_without_whitespace←{'CMOS' Expect ##.Acronym.Acronym 'Complementary metal-oxide semiconductor'}
+    test_very_long_abbreviation←{'ROTFLSHTMDCOALM' Expect ##.Acronym.Acronym 'Rolling On The Floor Laughing So Hard That My Dogs Came Over And Licked Me'}
+    test_consecutive_delimiters←{'SIMUFTA' Expect ##.Acronym.Acronym 'Something - I made up from thin air'}
+    test_apostrophes←{'HC' Expect ##.Acronym.Acronym 'Halley''s Comet'}
+    test_underscore_emphasis←{'TRNT' Expect ##.Acronym.Acronym 'The Road _Not_ Taken'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
