@@ -1,0 +1,18 @@
+:Namespace ResistorColor_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/resistor-color
+⍝     ]DTest ResistorColor_tests
+
+    test_black←{0 Expect ##.ResistorColor.ColorCode 'black'}
+    test_white←{9 Expect ##.ResistorColor.ColorCode 'white'}
+    test_orange←{3 Expect ##.ResistorColor.ColorCode 'orange'}
+    test_colors←{('black' 'brown' 'red' 'orange' 'yellow' 'green' 'blue' 'violet' 'grey' 'white') Expect ##.ResistorColor.Colors ⍬}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

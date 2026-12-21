@@ -1,0 +1,7 @@
+:Namespace ResistorColor
+
+    ColorCode←{((Colors ⍬)⍳⊂⍵)-1}
+
+    Colors←{'black' 'brown' 'red' 'orange' 'yellow' 'green' 'blue' 'violet' 'grey' 'white'}
+
+:EndNamespace
