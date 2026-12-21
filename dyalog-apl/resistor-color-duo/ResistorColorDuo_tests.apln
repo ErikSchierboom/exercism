@@ -1,0 +1,21 @@
+:Namespace ResistorColorDuo_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/resistor-color-duo
+⍝     ]DTest ResistorColorDuo_tests
+
+    test_brown_and_black←{10 Expect ##.ResistorColorDuo.ResistorColorDuo 'brown' 'black'}
+    test_blue_and_grey←{68 Expect ##.ResistorColorDuo.ResistorColorDuo 'blue' 'grey'}
+    test_yellow_and_violet←{47 Expect ##.ResistorColorDuo.ResistorColorDuo 'yellow' 'violet'}
+    test_white_and_red←{92 Expect ##.ResistorColorDuo.ResistorColorDuo 'white' 'red'}
+    test_orange_and_orange←{33 Expect ##.ResistorColorDuo.ResistorColorDuo 'orange' 'orange'}
+    test_ignore_additional_colors←{51 Expect ##.ResistorColorDuo.ResistorColorDuo 'green' 'brown' 'orange'}
+    test_black_and_brown_one_digit←{1 Expect ##.ResistorColorDuo.ResistorColorDuo 'black' 'brown'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
