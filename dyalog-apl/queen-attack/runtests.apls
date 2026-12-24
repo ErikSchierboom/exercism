@@ -1,0 +1,16 @@
+#!/usr/bin/env dyalogscript
+⍝ Runs this exercise's tests with DTest: dyalogscript runtests.apls
+
+⍝ dyalogscript starts without Link and DTest, so start the session tools first
+{0<⎕NC⊂'⎕SE.UCMD':⍬ ⋄ ⍬⊣⎕SE.StartupSession⊣⎕SE.⎕FX⊃⎕NGET((2⎕NQ#'GetEnvironment' 'DYALOG'),'/StartupSession.aplf')1}⍬
+
+{
+    ⍝ Load the folder that holds this script, wherever it is run from
+    dir←¯1↓⊃1⎕NPARTS⊃{⍵/⍨(⊂'.apls')≡¨¯5↑¨⍵}2⎕NQ#'GetCommandLineArgs'
+    _←⎕SE.UCMD'LINK.Import # "',dir,'"'
+    r←⎕SE.UCMD'DTest QueenAttack_tests -order=1'
+    ⎕←r
+    ⍝ Exit with 1 unless DTest reports that the tests passed, so that tools such as `exercism test` can see the result
+    failed←~∨/' passed in '⍷,r
+    ⎕OFF failed
+}⍬

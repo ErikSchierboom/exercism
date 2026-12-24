@@ -1,0 +1,16 @@
+:Namespace QueenAttack
+
+    Create←{
+        ⍵[1]<0: 'row not positive'⎕SIGNAL 11
+        ⍵[1]>7: 'row not on board'⎕SIGNAL 11
+        ⍵[2]<0: 'column not positive'⎕SIGNAL 11
+        ⍵[2]>7: 'column not on board'⎕SIGNAL 11
+        ⍵
+    }
+
+    CanAttack ← {
+        (⍺[1] = ⍵[1]) ∨ (⍺[2] = ⍵[2]) ∨ (|⍺[1]-⍵[1]) = (|⍺[2]-⍵[2])
+    }
+
+
+:EndNamespace
