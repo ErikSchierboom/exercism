@@ -1,0 +1,32 @@
+:Namespace Raindrops_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/raindrops
+⍝     ]DTest Raindrops_tests
+
+    test_the_sound_for_1_is_1←{(,'1') Expect ##.Raindrops.Raindrops 1}
+    test_the_sound_for_3_is_pling←{'Pling' Expect ##.Raindrops.Raindrops 3}
+    test_the_sound_for_5_is_plang←{'Plang' Expect ##.Raindrops.Raindrops 5}
+    test_the_sound_for_7_is_plong←{'Plong' Expect ##.Raindrops.Raindrops 7}
+    test_the_sound_for_6_is_pling_as_it_has_a_factor_3←{'Pling' Expect ##.Raindrops.Raindrops 6}
+    test_2_to_the_power_3_does_not_make_a_raindrop_sound_as_3_is_the_exponent_not_the_base←{(,'8') Expect ##.Raindrops.Raindrops 8}
+    test_the_sound_for_9_is_pling_as_it_has_a_factor_3←{'Pling' Expect ##.Raindrops.Raindrops 9}
+    test_the_sound_for_10_is_plang_as_it_has_a_factor_5←{'Plang' Expect ##.Raindrops.Raindrops 10}
+    test_the_sound_for_14_is_plong_as_it_has_a_factor_of_7←{'Plong' Expect ##.Raindrops.Raindrops 14}
+    test_the_sound_for_15_is_plingplang_as_it_has_factors_3_and_5←{'PlingPlang' Expect ##.Raindrops.Raindrops 15}
+    test_the_sound_for_21_is_plingplong_as_it_has_factors_3_and_7←{'PlingPlong' Expect ##.Raindrops.Raindrops 21}
+    test_the_sound_for_25_is_plang_as_it_has_a_factor_5←{'Plang' Expect ##.Raindrops.Raindrops 25}
+    test_the_sound_for_27_is_pling_as_it_has_a_factor_3←{'Pling' Expect ##.Raindrops.Raindrops 27}
+    test_the_sound_for_35_is_plangplong_as_it_has_factors_5_and_7←{'PlangPlong' Expect ##.Raindrops.Raindrops 35}
+    test_the_sound_for_49_is_plong_as_it_has_a_factor_7←{'Plong' Expect ##.Raindrops.Raindrops 49}
+    test_the_sound_for_52_is_52←{'52' Expect ##.Raindrops.Raindrops 52}
+    test_the_sound_for_105_is_plingplangplong_as_it_has_factors_3_5_and_7←{'PlingPlangPlong' Expect ##.Raindrops.Raindrops 105}
+    test_the_sound_for_3125_is_plang_as_it_has_a_factor_5←{'Plang' Expect ##.Raindrops.Raindrops 3125}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
