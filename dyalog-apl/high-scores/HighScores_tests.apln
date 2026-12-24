@@ -1,0 +1,21 @@
+:Namespace HighScores_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/high-scores
+⍝     ]DTest HighScores_tests
+
+    test_latest_score←{30 Expect ##.HighScores.Latest 100 0 90 30}
+    test_personal_best←{100 Expect ##.HighScores.PersonalBest 40 100 70}
+    test_personal_top_three_from_a_list_of_scores←{100 90 70 Expect ##.HighScores.PersonalTopThree 10 30 90 30 100 20 10 0 30 40 40 70 70}
+    test_personal_top_highest_to_lowest←{30 20 10 Expect ##.HighScores.PersonalTopThree 20 10 30}
+    test_personal_top_when_there_is_a_tie←{40 40 30 Expect ##.HighScores.PersonalTopThree 40 20 40 30}
+    test_personal_top_when_there_are_less_than_3←{70 30 Expect ##.HighScores.PersonalTopThree 30 70}
+    test_personal_top_when_there_is_only_one←{(,40) Expect ##.HighScores.PersonalTopThree ,40}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
