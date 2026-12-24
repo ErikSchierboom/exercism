@@ -1,0 +1,16 @@
+:Namespace DndCharacter
+
+    Modifier←{⌊(⍵-10)÷2}
+
+    Ability←{
+        rolls ← 4?6
+        +/rolls[3↑⍒rolls]
+    }
+
+    Character←{
+        character ← {Ability ⍬}¨⍳6
+        hitpoints ← 10 + Modifier character[3]
+        character,hitpoints
+    }
+
+:EndNamespace

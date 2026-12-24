@@ -1,0 +1,46 @@
+:Namespace DndCharacter_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/dnd-character
+⍝     ]DTest DndCharacter_tests
+
+    test_ability_modifier_for_score_3_is_minus_4←{¯4 Expect ##.DndCharacter.Modifier 3}
+    test_ability_modifier_for_score_4_is_minus_3←{¯3 Expect ##.DndCharacter.Modifier 4}
+    test_ability_modifier_for_score_5_is_minus_3←{¯3 Expect ##.DndCharacter.Modifier 5}
+    test_ability_modifier_for_score_6_is_minus_2←{¯2 Expect ##.DndCharacter.Modifier 6}
+    test_ability_modifier_for_score_7_is_minus_2←{¯2 Expect ##.DndCharacter.Modifier 7}
+    test_ability_modifier_for_score_8_is_minus_1←{¯1 Expect ##.DndCharacter.Modifier 8}
+    test_ability_modifier_for_score_9_is_minus_1←{¯1 Expect ##.DndCharacter.Modifier 9}
+    test_ability_modifier_for_score_10_is_0←{0 Expect ##.DndCharacter.Modifier 10}
+    test_ability_modifier_for_score_11_is_0←{0 Expect ##.DndCharacter.Modifier 11}
+    test_ability_modifier_for_score_12_is_plus_1←{1 Expect ##.DndCharacter.Modifier 12}
+    test_ability_modifier_for_score_13_is_plus_1←{1 Expect ##.DndCharacter.Modifier 13}
+    test_ability_modifier_for_score_14_is_plus_2←{2 Expect ##.DndCharacter.Modifier 14}
+    test_ability_modifier_for_score_15_is_plus_2←{2 Expect ##.DndCharacter.Modifier 15}
+    test_ability_modifier_for_score_16_is_plus_3←{3 Expect ##.DndCharacter.Modifier 16}
+    test_ability_modifier_for_score_17_is_plus_3←{3 Expect ##.DndCharacter.Modifier 17}
+    test_ability_modifier_for_score_18_is_plus_4←{4 Expect ##.DndCharacter.Modifier 18}
+    test_random_ability_is_within_range←{
+        scores←##.DndCharacter.Ability¨100⍴⊂⍬
+        1 Expect ∧/scores∊2+⍳16
+    }
+    test_random_character_is_valid←{
+        character←##.DndCharacter.Character ⍬
+        1 Expect ((,7)≡⍴character)∧(∧/(6↑character)∊2+⍳16)∧(7⊃character)=10+##.DndCharacter.Modifier 3⊃character
+    }
+    test_abilities_are_random←{
+        scores←##.DndCharacter.Ability¨100⍴⊂⍬
+        1 Expect 1<≢∪scores
+    }
+    test_characters_are_random←{
+        characters←##.DndCharacter.Character¨100⍴⊂⍬
+        1 Expect 1<≢∪characters
+    }
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
