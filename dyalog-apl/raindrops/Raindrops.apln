@@ -1,9 +1,9 @@
 :Namespace Raindrops
 
     Raindrops ← {
-        sounds ← (0=3 5 7|⍵) / 'Pling' 'Plang' 'Plong' 
+        sounds ← ∊(0=3 5 7|⍵) / 'Pling' 'Plang' 'Plong' 
         0=≢sounds: ⍕⍵
-        ∊sounds
+        sounds
     }
 
 :EndNamespace
