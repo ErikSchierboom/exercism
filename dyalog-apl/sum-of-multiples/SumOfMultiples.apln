@@ -1,0 +1,9 @@
+:Namespace SumOfMultiples
+
+    SumOfMultiples ← {
+        ⍺≡⍬: 0
+        c ← ⍳⍵-1
+        +/(⊂⍺){⌈/0=⍺|⍵}¨c/c
+    }
+
+:EndNamespace
