@@ -1,0 +1,20 @@
+:Namespace Sieve
+
+    Multiples ← {⍺×1↓⍳⌊⍵÷⍺}
+
+    Recur ← {
+        ⍺ ← 2
+        ⍺≥≢⍵: ⍵
+        0=⍵[⍺]: (⍺+1)∇⍵
+        s ← ⍵
+        s[⍺ Multiples ≢s] ← 0
+        (⍺+1)∇s
+    }
+
+    Sieve ← {
+        sieve    ← ⍵⍴1
+        sieve[1] ← 0
+        ⍸ Recur sieve
+    }
+
+:EndNamespace
