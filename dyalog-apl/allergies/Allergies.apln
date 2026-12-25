@@ -1,0 +1,9 @@
+:Namespace Allergies
+
+    Allergens ← 'eggs' 'peanuts' 'shellfish' 'strawberries' 'tomatoes' 'chocolate' 'pollen' 'cats'
+    Bits      ← (8⍴2)⊤⊢
+    Matches   ← +/∧⍥Bits
+    Codes     ← 2*(⍳8)-1
+    Allergies ← {(⍵ Matches¨Codes)/Allergens}
+
+:EndNamespace

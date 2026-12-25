@@ -1,0 +1,64 @@
+:Namespace Allergies_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/allergies
+⍝     ]DTest Allergies_tests
+
+    test_eggs_not_allergic_to_anything←{0 Expect (⊂'eggs')∊##.Allergies.Allergies 0}
+    test_eggs_allergic_only_to_eggs←{1 Expect (⊂'eggs')∊##.Allergies.Allergies 1}
+    test_eggs_allergic_to_eggs_and_something_else←{1 Expect (⊂'eggs')∊##.Allergies.Allergies 3}
+    test_eggs_allergic_to_something_but_not_eggs←{0 Expect (⊂'eggs')∊##.Allergies.Allergies 2}
+    test_eggs_allergic_to_everything←{1 Expect (⊂'eggs')∊##.Allergies.Allergies 255}
+    test_peanuts_not_allergic_to_anything←{0 Expect (⊂'peanuts')∊##.Allergies.Allergies 0}
+    test_peanuts_allergic_only_to_peanuts←{1 Expect (⊂'peanuts')∊##.Allergies.Allergies 2}
+    test_peanuts_allergic_to_peanuts_and_something_else←{1 Expect (⊂'peanuts')∊##.Allergies.Allergies 7}
+    test_peanuts_allergic_to_something_but_not_peanuts←{0 Expect (⊂'peanuts')∊##.Allergies.Allergies 5}
+    test_peanuts_allergic_to_everything←{1 Expect (⊂'peanuts')∊##.Allergies.Allergies 255}
+    test_shellfish_not_allergic_to_anything←{0 Expect (⊂'shellfish')∊##.Allergies.Allergies 0}
+    test_shellfish_allergic_only_to_shellfish←{1 Expect (⊂'shellfish')∊##.Allergies.Allergies 4}
+    test_shellfish_allergic_to_shellfish_and_something_else←{1 Expect (⊂'shellfish')∊##.Allergies.Allergies 14}
+    test_shellfish_allergic_to_something_but_not_shellfish←{0 Expect (⊂'shellfish')∊##.Allergies.Allergies 10}
+    test_shellfish_allergic_to_everything←{1 Expect (⊂'shellfish')∊##.Allergies.Allergies 255}
+    test_strawberries_not_allergic_to_anything←{0 Expect (⊂'strawberries')∊##.Allergies.Allergies 0}
+    test_strawberries_allergic_only_to_strawberries←{1 Expect (⊂'strawberries')∊##.Allergies.Allergies 8}
+    test_strawberries_allergic_to_strawberries_and_something_else←{1 Expect (⊂'strawberries')∊##.Allergies.Allergies 28}
+    test_strawberries_allergic_to_something_but_not_strawberries←{0 Expect (⊂'strawberries')∊##.Allergies.Allergies 20}
+    test_strawberries_allergic_to_everything←{1 Expect (⊂'strawberries')∊##.Allergies.Allergies 255}
+    test_tomatoes_not_allergic_to_anything←{0 Expect (⊂'tomatoes')∊##.Allergies.Allergies 0}
+    test_tomatoes_allergic_only_to_tomatoes←{1 Expect (⊂'tomatoes')∊##.Allergies.Allergies 16}
+    test_tomatoes_allergic_to_tomatoes_and_something_else←{1 Expect (⊂'tomatoes')∊##.Allergies.Allergies 56}
+    test_tomatoes_allergic_to_something_but_not_tomatoes←{0 Expect (⊂'tomatoes')∊##.Allergies.Allergies 40}
+    test_tomatoes_allergic_to_everything←{1 Expect (⊂'tomatoes')∊##.Allergies.Allergies 255}
+    test_chocolate_not_allergic_to_anything←{0 Expect (⊂'chocolate')∊##.Allergies.Allergies 0}
+    test_chocolate_allergic_only_to_chocolate←{1 Expect (⊂'chocolate')∊##.Allergies.Allergies 32}
+    test_chocolate_allergic_to_chocolate_and_something_else←{1 Expect (⊂'chocolate')∊##.Allergies.Allergies 112}
+    test_chocolate_allergic_to_something_but_not_chocolate←{0 Expect (⊂'chocolate')∊##.Allergies.Allergies 80}
+    test_chocolate_allergic_to_everything←{1 Expect (⊂'chocolate')∊##.Allergies.Allergies 255}
+    test_pollen_not_allergic_to_anything←{0 Expect (⊂'pollen')∊##.Allergies.Allergies 0}
+    test_pollen_allergic_only_to_pollen←{1 Expect (⊂'pollen')∊##.Allergies.Allergies 64}
+    test_pollen_allergic_to_pollen_and_something_else←{1 Expect (⊂'pollen')∊##.Allergies.Allergies 224}
+    test_pollen_allergic_to_something_but_not_pollen←{0 Expect (⊂'pollen')∊##.Allergies.Allergies 160}
+    test_pollen_allergic_to_everything←{1 Expect (⊂'pollen')∊##.Allergies.Allergies 255}
+    test_cats_not_allergic_to_anything←{0 Expect (⊂'cats')∊##.Allergies.Allergies 0}
+    test_cats_allergic_only_to_cats←{1 Expect (⊂'cats')∊##.Allergies.Allergies 128}
+    test_cats_allergic_to_cats_and_something_else←{1 Expect (⊂'cats')∊##.Allergies.Allergies 192}
+    test_cats_allergic_to_something_but_not_cats←{0 Expect (⊂'cats')∊##.Allergies.Allergies 64}
+    test_cats_allergic_to_everything←{1 Expect (⊂'cats')∊##.Allergies.Allergies 255}
+    test_list_no_allergies←{0 Expect ≢##.Allergies.Allergies 0}
+    test_list_just_eggs←{(,⊂'eggs') Expect ##.Allergies.Allergies 1}
+    test_list_just_peanuts←{(,⊂'peanuts') Expect ##.Allergies.Allergies 2}
+    test_list_just_strawberries←{(,⊂'strawberries') Expect ##.Allergies.Allergies 8}
+    test_list_eggs_and_peanuts←{('eggs' 'peanuts') Expect ##.Allergies.Allergies 3}
+    test_list_more_than_eggs_but_not_peanuts←{('eggs' 'shellfish') Expect ##.Allergies.Allergies 5}
+    test_list_lots_of_stuff←{('strawberries' 'tomatoes' 'chocolate' 'pollen' 'cats') Expect ##.Allergies.Allergies 248}
+    test_list_everything←{('eggs' 'peanuts' 'shellfish' 'strawberries' 'tomatoes' 'chocolate' 'pollen' 'cats') Expect ##.Allergies.Allergies 255}
+    test_list_no_allergen_score_parts←{('eggs' 'shellfish' 'strawberries' 'tomatoes' 'chocolate' 'pollen' 'cats') Expect ##.Allergies.Allergies 509}
+    test_list_no_allergen_score_parts_without_highest_valid_score←{(,⊂'eggs') Expect ##.Allergies.Allergies 257}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
