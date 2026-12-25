@@ -1,0 +1,13 @@
+:Namespace ProteinTranslation
+
+    Codons     ← 'AUG' 'UUU' 'UUC' 'UUA' 'UUG' 'UCU' 'UCC' 'UCA' 'UCG' 'UAU' 'UAC' 'UGU' 'UGC' 'UGG'
+    StopCodons ← 'UAA' 'UAG' 'UGA'
+    AminoAcids ← 'Methionine' 'Phenylalanine' 'Phenylalanine' 'Leucine' 'Leucine' 'Serine' 'Serine' 'Serine' 'Serine' 'Tyrosine' 'Tyrosine' 'Cysteine' 'Cysteine' 'Tryptophan'
+
+    ProteinTranslation ← {
+        codons ← (1=3|⍳≢⍵)⊂⍵
+        unstoppedCodons ← (⌊\~codons∊StopCodons)/codons
+        AminoAcids[Codons ⍳ unstoppedCodons]
+    }
+
+:EndNamespace

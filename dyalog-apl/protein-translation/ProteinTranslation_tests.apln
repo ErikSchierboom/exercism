@@ -1,0 +1,55 @@
+:Namespace ProteinTranslation_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/protein-translation
+⍝     ]DTest ProteinTranslation_tests
+
+    test_empty_rna_sequence_results_in_no_proteins←{0 Expect ≢##.ProteinTranslation.ProteinTranslation ''}
+    test_methionine_rna_sequence←{(,⊂'Methionine') Expect ##.ProteinTranslation.ProteinTranslation 'AUG'}
+    test_phenylalanine_rna_sequence_1←{(,⊂'Phenylalanine') Expect ##.ProteinTranslation.ProteinTranslation 'UUU'}
+    test_phenylalanine_rna_sequence_2←{(,⊂'Phenylalanine') Expect ##.ProteinTranslation.ProteinTranslation 'UUC'}
+    test_leucine_rna_sequence_1←{(,⊂'Leucine') Expect ##.ProteinTranslation.ProteinTranslation 'UUA'}
+    test_leucine_rna_sequence_2←{(,⊂'Leucine') Expect ##.ProteinTranslation.ProteinTranslation 'UUG'}
+    test_serine_rna_sequence_1←{(,⊂'Serine') Expect ##.ProteinTranslation.ProteinTranslation 'UCU'}
+    test_serine_rna_sequence_2←{(,⊂'Serine') Expect ##.ProteinTranslation.ProteinTranslation 'UCC'}
+    test_serine_rna_sequence_3←{(,⊂'Serine') Expect ##.ProteinTranslation.ProteinTranslation 'UCA'}
+    test_serine_rna_sequence_4←{(,⊂'Serine') Expect ##.ProteinTranslation.ProteinTranslation 'UCG'}
+    test_tyrosine_rna_sequence_1←{(,⊂'Tyrosine') Expect ##.ProteinTranslation.ProteinTranslation 'UAU'}
+    test_tyrosine_rna_sequence_2←{(,⊂'Tyrosine') Expect ##.ProteinTranslation.ProteinTranslation 'UAC'}
+    test_cysteine_rna_sequence_1←{(,⊂'Cysteine') Expect ##.ProteinTranslation.ProteinTranslation 'UGU'}
+    test_cysteine_rna_sequence_2←{(,⊂'Cysteine') Expect ##.ProteinTranslation.ProteinTranslation 'UGC'}
+    test_tryptophan_rna_sequence←{(,⊂'Tryptophan') Expect ##.ProteinTranslation.ProteinTranslation 'UGG'}
+    test_stop_codon_rna_sequence_1←{0 Expect ≢##.ProteinTranslation.ProteinTranslation 'UAA'}
+    test_stop_codon_rna_sequence_2←{0 Expect ≢##.ProteinTranslation.ProteinTranslation 'UAG'}
+    test_stop_codon_rna_sequence_3←{0 Expect ≢##.ProteinTranslation.ProteinTranslation 'UGA'}
+    test_sequence_of_two_protein_codons_translates_into_proteins←{'Phenylalanine' 'Phenylalanine' Expect ##.ProteinTranslation.ProteinTranslation 'UUUUUU'}
+    test_sequence_of_two_different_protein_codons_translates_into_proteins←{'Leucine' 'Leucine' Expect ##.ProteinTranslation.ProteinTranslation 'UUAUUG'}
+    test_translate_rna_strand_into_correct_protein_list←{'Methionine' 'Phenylalanine' 'Tryptophan' Expect ##.ProteinTranslation.ProteinTranslation 'AUGUUUUGG'}
+    test_translation_stops_if_stop_codon_at_beginning_of_sequence←{0 Expect ≢##.ProteinTranslation.ProteinTranslation 'UAGUGG'}
+    test_translation_stops_if_stop_codon_at_end_of_two_codon_sequence←{(,⊂'Tryptophan') Expect ##.ProteinTranslation.ProteinTranslation 'UGGUAG'}
+    test_translation_stops_if_stop_codon_at_end_of_three_codon_sequence←{'Methionine' 'Phenylalanine' Expect ##.ProteinTranslation.ProteinTranslation 'AUGUUUUAA'}
+    test_translation_stops_if_stop_codon_in_middle_of_three_codon_sequence←{(,⊂'Tryptophan') Expect ##.ProteinTranslation.ProteinTranslation 'UGGUAGUGG'}
+    test_translation_stops_if_stop_codon_in_middle_of_six_codon_sequence←{'Tryptophan' 'Cysteine' 'Tyrosine' Expect ##.ProteinTranslation.ProteinTranslation 'UGGUGUUAUUAAUGGUUU'}
+    test_sequence_of_two_non_stop_codons_does_not_translate_to_a_stop_codon←{'Methionine' 'Methionine' Expect ##.ProteinTranslation.ProteinTranslation 'AUGAUG'}
+    test_unknown_nucleotides_not_part_of_a_codon_cant_translate←{(##.ProteinTranslation.ProteinTranslation ExpectError 3) 'XYZ'}
+    test_incomplete_rna_sequence_cant_translate←{(##.ProteinTranslation.ProteinTranslation ExpectError 3) 'AUGU'}
+    test_incomplete_rna_sequence_can_translate_if_valid_until_a_stop_codon←{'Phenylalanine' 'Phenylalanine' Expect ##.ProteinTranslation.ProteinTranslation 'UUCUUCUAAUGGU'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+    ExpectError←{
+    ⍝ Returns '' if ⍺⍺ signals the error with the number ⍵⍵, and a failure message if it doesn't
+        ⍺←⊢
+        n←⍵⍵
+        Lines←{'    '∘,¨↓⍕⍵}
+        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(⊂'Actual:'),⍵}
+        0::n{⍺=⎕DMX.EN:'' ⋄ Fail Lines'error ',(⍕⎕DMX.EN),': ',⎕DMX.EM}⍬
+        result←⍺ ⍺⍺ ⍵
+        Fail(Lines'no error, and the result:'),Lines result
+    }
+
+:EndNamespace
