@@ -1,0 +1,10 @@
+:Namespace DiffieHellman
+
+    PrivateKey←{1+?⍵-2}
+    PublicKey←{
+        p g←⍺
+        {p|g×⍵}⍣⍵⊢1
+    }
+    Secret←PublicKey
+
+:EndNamespace

@@ -1,0 +1,26 @@
+:Namespace DiffieHellman_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/diffie-hellman
+⍝     ]DTest DiffieHellman_tests
+
+    test_private_key_is_greater_than_1_and_less_than_p←{k←##.DiffieHellman.PrivateKey¨1000⍴7919 ⋄ 1 Expect ∧/(k>1)∧k<7919}
+    test_private_key_is_random←{1 Expect 100<≢∪##.DiffieHellman.PrivateKey¨1000⍴7919}
+    test_can_calculate_public_key_using_private_key←{8 Expect 23 5 ##.DiffieHellman.PublicKey 6}
+    test_can_calculate_public_key_when_given_a_different_private_key←{19 Expect 23 5 ##.DiffieHellman.PublicKey 15}
+    test_can_calculate_secret_using_other_partys_public_key←{2 Expect 23 19 ##.DiffieHellman.Secret 6}
+    test_key_exchange←{
+        p g←7919 1553
+        alicePrivate bobPrivate←##.DiffieHellman.PrivateKey¨p p
+        alicePublic←p g ##.DiffieHellman.PublicKey alicePrivate
+        bobPublic←p g ##.DiffieHellman.PublicKey bobPrivate
+        (p bobPublic ##.DiffieHellman.Secret alicePrivate) Expect p alicePublic ##.DiffieHellman.Secret bobPrivate
+    }
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
