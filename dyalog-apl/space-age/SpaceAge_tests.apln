@@ -1,0 +1,34 @@
+:Namespace SpaceAge_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/space-age
+⍝     ]DTest SpaceAge_tests
+
+    test_age_on_earth←{31.69 Expect 'Earth' ##.SpaceAge.SpaceAge 1000000000}
+    test_age_on_mercury←{280.88 Expect 'Mercury' ##.SpaceAge.SpaceAge 2134835688}
+    test_age_on_venus←{9.78 Expect 'Venus' ##.SpaceAge.SpaceAge 189839836}
+    test_age_on_mars←{35.88 Expect 'Mars' ##.SpaceAge.SpaceAge 2129871239}
+    test_age_on_jupiter←{2.41 Expect 'Jupiter' ##.SpaceAge.SpaceAge 901876382}
+    test_age_on_saturn←{2.15 Expect 'Saturn' ##.SpaceAge.SpaceAge 2000000000}
+    test_age_on_uranus←{0.46 Expect 'Uranus' ##.SpaceAge.SpaceAge 1210123456}
+    test_age_on_neptune←{0.35 Expect 'Neptune' ##.SpaceAge.SpaceAge 1821023456}
+    test_invalid_planet_causes_error←{'Sun' (##.SpaceAge.SpaceAge ExpectError 3) 680804807}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+    ExpectError←{
+    ⍝ Returns '' if ⍺⍺ signals the error with the number ⍵⍵, and a failure message if it doesn't
+        ⍺←⊢
+        n←⍵⍵
+        Lines←{'    '∘,¨↓⍕⍵}
+        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(⊂'Actual:'),⍵}
+        0::n{⍺=⎕DMX.EN:'' ⋄ Fail Lines'error ',(⍕⎕DMX.EN),': ',⎕DMX.EM}⍬
+        result←⍺ ⍺⍺ ⍵
+        Fail(Lines'no error, and the result:'),Lines result
+    }
+
+:EndNamespace
