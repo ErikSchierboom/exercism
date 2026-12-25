@@ -1,0 +1,25 @@
+:Namespace FlattenArray_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/flatten-array
+⍝     ]DTest FlattenArray_tests
+
+    test_empty←{0 Expect ≢##.FlattenArray.FlattenArray ⍬}
+    test_no_nesting←{(0 1 2) Expect ##.FlattenArray.FlattenArray (0 1 2)}
+    test_flattens_a_nested_array←{0 Expect ≢##.FlattenArray.FlattenArray ⊂⊂⍬}
+    test_flattens_array_with_just_integers_present←{(1 2 3 4 5 6 7 8) Expect ##.FlattenArray.FlattenArray (1 (2 3 4 5 6 7) 8)}
+    test_5_level_nesting←{(0 2 2 3 8 100 4 50 ¯2) Expect ##.FlattenArray.FlattenArray (0 2 ((2 3) 8 100 4 (⊂⊂,50)) ¯2)}
+    test_5_level_nesting_with_multiple_nested_arrays←{(1 2 3 4 5 6 7 8) Expect ##.FlattenArray.FlattenArray (1 (2 (⊂,3) (4 (⊂,5)) 6 7) 8)}
+    test_null_values_are_omitted_from_the_final_result←{(1 2) Expect ##.FlattenArray.FlattenArray (1 2 ⎕NULL)}
+    test_consecutive_null_values_at_the_front_of_the_array_are_omitted_from_the_final_result←{(,3) Expect ##.FlattenArray.FlattenArray (⎕NULL ⎕NULL 3)}
+    test_consecutive_null_values_in_the_middle_of_the_array_are_omitted_from_the_final_result←{(1 4) Expect ##.FlattenArray.FlattenArray (1 ⎕NULL ⎕NULL 4)}
+    test_4_level_nested_array_with_null_values←{(0 2 2 3 8 100 ¯2) Expect ##.FlattenArray.FlattenArray (0 2 ((2 3) 8 (⊂,100) ⎕NULL (⊂,⎕NULL)) ¯2)}
+    test_all_values_in_nested_array_are_null←{0 Expect ≢##.FlattenArray.FlattenArray (⎕NULL (⊂⊂,⎕NULL) ⎕NULL ⎕NULL ((⎕NULL ⎕NULL) ⎕NULL) ⎕NULL)}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
