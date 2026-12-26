@@ -1,0 +1,10 @@
+:Namespace Diamond
+
+    Diamond←{
+        c ← ⎕A ⍳ ⍵
+        y ← ⎕A[(⍳c),(⌽⍳c-1)]
+        x ← ⎕A[(⌽⍳c),(1↓⍳c)]
+        y ∘.{⍺=⍵:⍺⋄' '} x
+    }
+
+:EndNamespace

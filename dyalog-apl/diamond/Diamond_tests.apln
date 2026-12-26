@@ -1,0 +1,72 @@
+:Namespace Diamond_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/diamond
+⍝     ]DTest Diamond_tests
+
+    test_degenerate_case_with_a_single_a_row←{(1 1⍴'A') Expect ##.Diamond.Diamond 'A'}
+    test_degenerate_case_with_no_row_containing_3_distinct_groups_of_spaces←{(↑' A ' 'B B' ' A ') Expect ##.Diamond.Diamond 'B'}
+    test_smallest_non_degenerate_case_with_odd_diamond_side_length←{(↑'  A  ' ' B B ' 'C   C' ' B B ' '  A  ') Expect ##.Diamond.Diamond 'C'}
+    test_smallest_non_degenerate_case_with_even_diamond_side_length←{(↑'   A   ' '  B B  ' ' C   C ' 'D     D' ' C   C ' '  B B  ' '   A   ') Expect ##.Diamond.Diamond 'D'}
+    test_largest_possible_diamond←{
+        rows←,⊂'                         A                         '
+        rows,←⊂'                        B B                        '
+        rows,←⊂'                       C   C                       '
+        rows,←⊂'                      D     D                      '
+        rows,←⊂'                     E       E                     '
+        rows,←⊂'                    F         F                    '
+        rows,←⊂'                   G           G                   '
+        rows,←⊂'                  H             H                  '
+        rows,←⊂'                 I               I                 '
+        rows,←⊂'                J                 J                '
+        rows,←⊂'               K                   K               '
+        rows,←⊂'              L                     L              '
+        rows,←⊂'             M                       M             '
+        rows,←⊂'            N                         N            '
+        rows,←⊂'           O                           O           '
+        rows,←⊂'          P                             P          '
+        rows,←⊂'         Q                               Q         '
+        rows,←⊂'        R                                 R        '
+        rows,←⊂'       S                                   S       '
+        rows,←⊂'      T                                     T      '
+        rows,←⊂'     U                                       U     '
+        rows,←⊂'    V                                         V    '
+        rows,←⊂'   W                                           W   '
+        rows,←⊂'  X                                             X  '
+        rows,←⊂' Y                                               Y '
+        rows,←⊂'Z                                                 Z'
+        rows,←⊂' Y                                               Y '
+        rows,←⊂'  X                                             X  '
+        rows,←⊂'   W                                           W   '
+        rows,←⊂'    V                                         V    '
+        rows,←⊂'     U                                       U     '
+        rows,←⊂'      T                                     T      '
+        rows,←⊂'       S                                   S       '
+        rows,←⊂'        R                                 R        '
+        rows,←⊂'         Q                               Q         '
+        rows,←⊂'          P                             P          '
+        rows,←⊂'           O                           O           '
+        rows,←⊂'            N                         N            '
+        rows,←⊂'             M                       M             '
+        rows,←⊂'              L                     L              '
+        rows,←⊂'               K                   K               '
+        rows,←⊂'                J                 J                '
+        rows,←⊂'                 I               I                 '
+        rows,←⊂'                  H             H                  '
+        rows,←⊂'                   G           G                   '
+        rows,←⊂'                    F         F                    '
+        rows,←⊂'                     E       E                     '
+        rows,←⊂'                      D     D                      '
+        rows,←⊂'                       C   C                       '
+        rows,←⊂'                        B B                        '
+        rows,←⊂'                         A                         '
+        (↑rows) Expect ##.Diamond.Diamond 'Z'
+    }
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
