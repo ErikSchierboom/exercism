@@ -1,0 +1,11 @@
+:Namespace Bob
+
+    IsMatch    ← {0≠≢(⍺ ⎕S 1 ⍠'Mode' 'D')⍵}
+    IsQuestion ← {'\?\s*$' IsMatch ⍵}
+    IsSilence  ← {'^\s*$' IsMatch ⍵}
+    IsShout    ← {('\p{Lu}' IsMatch ⍵) ∧ (~'\p{Ll}' IsMatch ⍵)}
+
+    Responses ← 'Whatever.'  'Sure.' 'Fine. Be that way!' '' 'Whoa, chill out!' 'Calm down, I know what I''m doing!'
+    Bob ← {(1 + 2⊥(IsShout ⍵)(IsSilence ⍵)(IsQuestion ⍵))⊃Responses}
+
+:EndNamespace

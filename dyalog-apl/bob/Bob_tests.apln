@@ -1,0 +1,40 @@
+:Namespace Bob_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/bob
+⍝     ]DTest Bob_tests
+
+    test_asking_a_question←{'Sure.' Expect ##.Bob.Bob 'Does this cryogenic chamber make me look fat?'}
+    test_shouting←{'Whoa, chill out!' Expect ##.Bob.Bob 'WATCH OUT!'}
+    test_forceful_question←{'Calm down, I know what I''m doing!' Expect ##.Bob.Bob 'WHAT''S GOING ON?'}
+    test_silence←{'Fine. Be that way!' Expect ##.Bob.Bob ''}
+    test_stating_something←{'Whatever.' Expect ##.Bob.Bob 'Tom-ay-to, tom-aaaah-to.'}
+    test_asking_a_numeric_question←{'Sure.' Expect ##.Bob.Bob 'You are, what, like 15?'}
+    test_asking_gibberish←{'Sure.' Expect ##.Bob.Bob 'fffbbcbeab?'}
+    test_question_with_no_letters←{'Sure.' Expect ##.Bob.Bob '4?'}
+    test_non_letters_with_question←{'Sure.' Expect ##.Bob.Bob ':) ?'}
+    test_prattling_on←{'Sure.' Expect ##.Bob.Bob 'Wait! Hang on. Are you going to be OK?'}
+    test_ending_with_whitespace←{'Sure.' Expect ##.Bob.Bob 'Okay if like my  spacebar  quite a bit?   '}
+    test_multiple_line_question←{'Sure.' Expect ##.Bob.Bob (⎕UCS 10),'Does this cryogenic chamber make',(⎕UCS 10),' me look fat?'}
+    test_shouting_gibberish←{'Whoa, chill out!' Expect ##.Bob.Bob 'FCECDFCAAB'}
+    test_shouting_a_statement_containing_a_question_mark←{'Whoa, chill out!' Expect ##.Bob.Bob 'DO LIONS EAT PEOPLE? AHHHHH.'}
+    test_shouting_numbers←{'Whoa, chill out!' Expect ##.Bob.Bob '1, 2, 3 GO!'}
+    test_shouting_with_special_characters←{'Whoa, chill out!' Expect ##.Bob.Bob 'ZOMG THE %^*@#$(*^ ZOMBIES ARE COMING!!11!!1!'}
+    test_shouting_with_no_exclamation_mark←{'Whoa, chill out!' Expect ##.Bob.Bob 'I HATE THE DENTIST'}
+    test_prolonged_silence←{'Fine. Be that way!' Expect ##.Bob.Bob '          '}
+    test_alternate_silence←{'Fine. Be that way!' Expect ##.Bob.Bob 10⍴⎕UCS 9}
+    test_other_whitespace←{'Fine. Be that way!' Expect ##.Bob.Bob ⎕UCS 10 13 32 9}
+    test_talking_forcefully←{'Whatever.' Expect ##.Bob.Bob 'Hi there!'}
+    test_using_acronyms_in_regular_speech←{'Whatever.' Expect ##.Bob.Bob 'It''s OK if you don''t want to go work for NASA.'}
+    test_no_letters←{'Whatever.' Expect ##.Bob.Bob '1, 2, 3'}
+    test_statement_containing_question_mark←{'Whatever.' Expect ##.Bob.Bob 'Ending with ? means a question.'}
+    test_starting_with_whitespace←{'Whatever.' Expect ##.Bob.Bob '         hmmmmmmm...'}
+    test_non_question_ending_with_whitespace←{'Whatever.' Expect ##.Bob.Bob 'This is a statement ending with whitespace      '}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
