@@ -4,7 +4,7 @@ Raindrops :: {}.{
 	convert : U64 -> Str
 	convert = |number| {
 		sounds = factors
-			.keep_if(|(factor, _)| number % factor == 0)
+			.keep_if(|(factor, _)| number.is_multiple_of(factor))
 			.map(|(_, sound)| sound)
 		if (sounds.is_empty()) number.to_str() else Str.join_with(sounds, "")
 	}
