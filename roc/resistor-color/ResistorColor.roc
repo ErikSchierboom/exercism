@@ -14,7 +14,18 @@ ResistorColor :: {}.{
 
 	color_code : Color -> U8
 	color_code = |color| {
-		(colors.find_first_index(|c| c == color) ?? 0).to_u8_wrap()
+		match color {
+			Black => 0
+			Brown => 1
+			Red => 2
+			Orange => 3
+			Yellow => 4
+			Green => 5
+			Blue => 6
+			Violet => 7
+			Grey => 8
+			White => 9
+		}
 	}
 
 	colors : List(Color)
