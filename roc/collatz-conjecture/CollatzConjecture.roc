@@ -11,7 +11,7 @@ CollatzConjecture :: {}.{
 	steps_helper = |number, steps_taken| {
 		match number {
 			1 => steps_taken
-			n => steps_helper(if (n % 2 == 0) n / 2 else 3 * n + 1, steps_taken + 1)
+			n => steps_helper(if (n % 2 == 0) n // 2 else 3 * n + 1, steps_taken + 1)
 		}
 	}
 }
